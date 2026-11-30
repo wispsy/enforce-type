@@ -8,7 +8,7 @@ Distribution: `enforce-type`; import: `enforce_type`; candidate version: `0.2.0`
    Verify version, metadata, exact file allowlists, installed tests/examples and
    source rebuild parity. Review the printed SHA256 receipts.
 3. Confirm the PyPI Trusted Publisher uses owner `wispsy`, repository
-   `enforce_type`, workflow `release.yaml` and environment `pypi`.
+   `enforce-type`, workflow `release.yaml` and environment `pypi`.
 4. Confirm the GitHub `pypi` environment permits the exact `v0.2.0` tag before
    publication. Retain existing released-tag policies.
 5. When publication is authorized, push an immutable annotated `v0.2.0` tag on the
