@@ -21,3 +21,6 @@ build-backend = "uv_build"
 
 [tool.evok.workspace]
 members = []
+
+[dependency-groups]
+native = ["peaches==0.6.0"]
