@@ -18,3 +18,9 @@ Issues = "https://github.com/wispsy/enforce-type/issues"
 [build-system]
 requires = ["uv_build>=0.12.19,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.evok.workspace]
+members = []
+
+[dependency-groups]
+native = ["peaches==0.6.0"]

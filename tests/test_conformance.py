@@ -4,7 +4,6 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
 from dataclasses import FrozenInstanceError, dataclass, field
-from enum import Enum
 from typing import Literal, NewType, TypeVar, TypedDict
 from unittest.mock import patch
 from uuid import UUID
