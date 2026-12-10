@@ -29,6 +29,8 @@ def metadata(raw, project):
                           ("Description-Content-Type", "text/markdown"),
                           ("License-Expression", "MIT"), ("License-File", "LICENSE.md")):
         assert message.get_all(key) == [expected], (key, message.get_all(key))
+    assert [keyword.strip() for keyword in message["Keywords"].split(",")] == project["keywords"]
+    assert message.get_all("Project-URL") == [f"{label}, {url}" for label, url in project["urls"].items()]
     assert not message.get_all("Requires-Dist"), "Runtime dependencies are forbidden."
     assert message.get_payload().strip() == (ROOT / "README.md").read_text().strip()
 
@@ -67,6 +69,7 @@ def installed(artifact, work, name, version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag")
+    parser.add_argument("--frontend", choices=("uv", "ev"), default="uv")
     parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
@@ -79,13 +82,16 @@ def main():
     with tempfile.TemporaryDirectory(prefix="enforce-type-distribution-") as directory:
         work = Path(directory)
         artifacts = work / "artifacts"
-        run("uv", "build", "--no-sources", "--out-dir", artifacts)
+        if args.frontend == "ev":
+            run("ev", "build", "--backend", "declared", "--dist", artifacts, ".")
+        else:
+            run("uv", "build", "--no-sources", "--out-dir", artifacts)
         wheel = artifacts / f"enforce_type-{version}-py3-none-any.whl"
         source = artifacts / f"enforce_type-{version}.tar.gz"
         original_wheel = wheel_files(wheel, version, project)
         prefix = f"enforce_type-{version}"
         expected = {f"{prefix}/src/enforce_type/{name}" for name in MODULES} | {
-            f"{prefix}/{name}" for name in ("pyproject.toml", "pyproject.toml.orig", "README.md", "LICENSE.md", "PKG-INFO")}
+            f"{prefix}/{name}" for name in ("pyproject.toml", "README.md", "LICENSE.md", "PKG-INFO")}
         with tarfile.open(source) as archive:
             files = [m.name for m in archive.getmembers() if m.isfile()]
             assert len(files) == len(set(files)) and set(files) == expected, files
@@ -94,8 +100,7 @@ def main():
             assert archive.extractfile(f"{prefix}/LICENSE.md").read() == (ROOT / "LICENSE.md").read_bytes()
             for name in MODULES:
                 assert archive.extractfile(f"{prefix}/src/enforce_type/{name}").read() == (ROOT / "src/enforce_type" / name).read_bytes()
-            for filename in ("pyproject.toml", "pyproject.toml.orig"):
-                assert tomllib.loads(archive.extractfile(f"{prefix}/{filename}").read().decode()) == tomllib.loads((ROOT / "pyproject.toml").read_text())
+            assert tomllib.loads(archive.extractfile(f"{prefix}/pyproject.toml").read().decode()) == tomllib.loads((ROOT / "pyproject.toml").read_text())
             archive.extractall(work / "source", filter="data")
         rebuilt = work / "rebuilt"
         run("uv", "build", "--wheel", "--no-sources", "--out-dir", rebuilt, work / "source" / prefix)

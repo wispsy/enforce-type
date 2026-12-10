@@ -11,3 +11,8 @@ wheels/
 
 # Finder metadata
 .DS_Store
+
+# Local GitLab pilot qualification
+.pilot-tools/
+.pilot-reports/
+evok.lock
