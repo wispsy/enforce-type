@@ -1,7 +1,7 @@
-# Verification-only pilot. Release and default-branch push pipelines are disabled.
+# Verification only. A user must explicitly start a branch pipeline.
 workflow:
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH'
     - when: never
 
 include:

@@ -272,14 +272,15 @@ The proposed GitLab pilot verifies the locked Linux toolchain and runs the
 standard-library test runner independently of Peaches. Distribution checks use
 exact file allowlists, verify metadata and zero runtime requirements, compare a
 source rebuild, and test independent wheel/source installs outside the checkout.
-See the [local qualification and release notes](https://gitlab.com/wispsy/enforce-type/-/blob/main/docs/releasing.md#local-qualification)
-(project access required). macOS and Windows remain separate compatibility checks.
-The GitLab pilot does not publish.
+See the [local qualification and release notes](docs/releasing.md#local-qualification)
+for runner details and the explicit hosted gates. GitLab verifies on Linux only.
 
-The [GitLab issue tracker](https://gitlab.com/wispsy/enforce-type/-/issues)
-(project access required) tracks broader typing,
+The [public GitHub issue tracker](https://github.com/wispsy/enforce-type/issues)
+and [GitLab project work items](https://gitlab.com/wispsy/enforce-type/-/work_items)
+(project access required) are provider-specific; their issue numbers are not interchangeable.
+They track broader typing,
 async rules/batches, function enforcement and JSON Schema.
 The package remains independent of expose-api and its validation infrastructure.
-The selected [optional expose-api adapter contract](https://gitlab.com/wispsy/enforce-type/-/blob/main/docs/expose-api.md) keeps
+The selected [optional expose-api adapter contract](docs/expose-api.md) keeps
 resource policy in expose-api and reuses the published synchronous value APIs.
 Distributed under the MIT license. The license text is included in both distributions.
