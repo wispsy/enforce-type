@@ -1,6 +1,8 @@
 verify:
   image: python:3.14-bookworm
   stage: test
+  when: manual
+  allow_failure: false
   timeout: 15m
   variables:
     PIP_DISABLE_PIP_VERSION_CHECK: "1"
