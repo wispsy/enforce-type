@@ -1,0 +1,8 @@
+# Verification-only pilot. Release and default-branch push pipelines are disabled.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+
+include:
+  - local: .gitlab/ci.yaml
