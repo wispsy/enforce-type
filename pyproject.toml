@@ -2,7 +2,7 @@
 name = "enforce-type"
 version = "0.2.0"
 description = "Independent pure-Python compiled validation for ordinary type annotations."
-readme = "README.md"
+readme = "README-pypi.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [
@@ -10,14 +10,17 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = []
+keywords = ["validation", "type annotations", "dataclasses", "schema validation", "serialization", "coercion"]
 
 [project.urls]
 Source = "https://github.com/wispsy/enforce-type"
 Issues = "https://github.com/wispsy/enforce-type/issues"
+Documentation = "https://github.com/wispsy/enforce-type/blob/main/README.md"
+Changelog = "https://github.com/wispsy/enforce-type/blob/main/CHANGELOG.md"
 
 [build-system]
-requires = ["uv_build>=0.12.19,<0.13.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.1.1"]
+build-backend = "evok_build.backend"
 
 [tool.evok.workspace]
 members = []

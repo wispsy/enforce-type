@@ -27,7 +27,7 @@ assert report["coverage"]["statements"] >= report["coverage"]["covered"] > 0
 print(report["counts"], report["coverage"]["percent"])
 PY
 
-"$ev" build --cache --dist "$reports/dist" --receipt "$reports/build.json"
+"$ev" build --backend declared --dist "$reports/dist" --receipt "$reports/build.json"
 for format in whl tar.gz; do
   uv venv --python 3.14 "$reports/installed-$format"
   uv pip install --python "$reports/installed-$format/bin/python" "$reports/dist/"*."$format"

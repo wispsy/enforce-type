@@ -3,8 +3,7 @@
 Independent pure-Python compiled validation for ordinary type annotations.
 Python 3.14+, no runtime dependencies, no required model base class.
 
-Version 0.2.0 adds constraints and opt-in coercion to the core validation
-operations. Validation remains strict unless coercion is explicitly selected.
+## Quickstart
 
 ```sh
 python -m pip install enforce-type==0.2.0
@@ -26,6 +25,8 @@ assert users.check(user) is user
 assert users.dump(user) == {"name": "Ella", "age": 34, "active": True}
 assert users.load_partial({"active": False}) == {"active": False}
 ```
+
+Version 0.2.0 adds constraints and opt-in coercion; validation stays strict by default.
 
 Compile at application setup, then reuse the plan. Annotation resolution happens
 during compilation; value operations execute immutable nodes with their own
@@ -261,22 +262,25 @@ own thread safety. Threaded reuse is verified; CPU speedups are not claimed.
 ## Development
 
 ```sh
-uv sync --locked
-uv run --frozen python examples/users.py
-uv run --frozen python -W error::ResourceWarning -m unittest discover -s tests -v
-uv run --frozen python scripts/check_distribution.py
+ev install --group native
+ev env verify
+ev exec python examples/users.py
+ev exec python -W error::ResourceWarning -m unittest discover -s tests -v
 ```
 
-CI tests Linux, macOS and Windows/Python 3.14. Distribution checks use exact
-allowlists, verify metadata and zero runtime requirements, rebuild the source
-distribution, and run independent wheel/source installations outside the checkout.
-Release publishing uses `release.yaml`, environment `pypi` and OIDC; verified
-artifacts are the exact uploaded files.
+The proposed GitLab pilot verifies the locked Linux toolchain and runs the
+standard-library test runner independently of Peaches. Distribution checks use
+exact file allowlists, verify metadata and zero runtime requirements, compare a
+source rebuild, and test independent wheel/source installs outside the checkout.
+See the [local qualification and release notes](docs/releasing.md#local-qualification)
+for runner details and the explicit hosted gates. GitLab verifies on Linux only.
 
-The [Project](https://github.com/orgs/wispsy/projects/15) and
-[issues](https://github.com/wispsy/enforce-type/issues) track broader typing,
+The [public GitHub issue tracker](https://github.com/wispsy/enforce-type/issues)
+and [GitLab project work items](https://gitlab.com/wispsy/enforce-type/-/work_items)
+(project access required) are provider-specific; their issue numbers are not interchangeable.
+They track broader typing,
 async rules/batches, function enforcement and JSON Schema.
 The package remains independent of expose-api and its validation infrastructure.
 The selected [optional expose-api adapter contract](docs/expose-api.md) keeps
 resource policy in expose-api and reuses the published synchronous value APIs.
-License terms have not yet been specified.
+Distributed under the MIT license. The license text is included in both distributions.

@@ -1,0 +1,21 @@
+verify:
+  image: python:3.14-bookworm
+  stage: test
+  when: manual
+  allow_failure: false
+  timeout: 15m
+  variables:
+    PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  script:
+    - python -m venv .pilot-tools
+    - .pilot-tools/bin/python -m pip install uv==0.12.19
+    - export PATH="$CI_PROJECT_DIR/.pilot-tools/bin:$PATH"
+    - uv --no-config pip install --python .pilot-tools/bin/python --require-hashes -r .gitlab/bootstrap.txt
+    - bash scripts/check_native.sh "$CI_PROJECT_DIR/.pilot-tools/bin/ev" .pilot-reports/native
+    - PYTHONPATH=src python -W error::ResourceWarning -m unittest discover -s tests -v
+    - python scripts/check_distribution.py --frontend ev --output-dir .pilot-reports/qualified --receipt .pilot-reports/distribution-receipt.json
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - .pilot-reports/
