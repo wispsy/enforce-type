@@ -1,4 +1,6 @@
-# enforce-type
+# <img src="docs/assets/enforce-type-avatar.png" width="40" alt="" /> enforce-type
+
+[![CI 🍑: manual](https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey)](docs/native-toolchain.md) [![PyPI version](https://img.shields.io/pypi/v/enforce-type)](https://pypi.org/project/enforce-type/) [![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B-blue)](#quickstart)
 
 Independent pure-Python compiled validation for ordinary type annotations.
 Python 3.14+, no runtime dependencies, no required model base class.
@@ -6,7 +8,14 @@ Python 3.14+, no runtime dependencies, no required model base class.
 ## Quickstart
 
 ```sh
-python -m pip install enforce-type==0.2.0
+python -m pip install enforce-type
+```
+
+Or in an existing [Evok](https://github.com/wispsy/evok) project using Python 3.14+ with a compatible `requires-python`:
+
+```sh
+ev add enforce-type
+ev install
 ```
 
 ```python
@@ -262,18 +271,13 @@ own thread safety. Threaded reuse is verified; CPU speedups are not claimed.
 ## Development
 
 ```sh
-ev install --group native
-ev env verify
-ev exec python examples/users.py
-ev exec python -W error::ResourceWarning -m unittest discover -s tests -v
+python scripts/verify.py
 ```
 
-The proposed GitLab pilot verifies the locked Linux toolchain and runs the
-standard-library test runner independently of Peaches. Distribution checks use
-exact file allowlists, verify metadata and zero runtime requirements, compare a
-source rebuild, and test independent wheel/source installs outside the checkout.
-See the [local qualification and release notes](docs/releasing.md#local-qualification)
-for runner details and the explicit hosted gates. GitLab verifies on Linux only.
+The verification entry point uses Evok to install the pinned tools, Peaches to
+lint and test, and Evok Build to build the distributions. CI is manual.
+See [verification evidence](docs/native-toolchain.md) and
+[qualification and release](docs/releasing.md).
 
 The [public GitHub issue tracker](https://github.com/wispsy/enforce-type/issues)
 and [GitLab project work items](https://gitlab.com/wispsy/enforce-type/-/work_items)

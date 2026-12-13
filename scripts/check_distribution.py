@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import tomllib
@@ -32,6 +33,7 @@ def metadata(raw, project):
         assert message.get_all(key) == [expected], (key, message.get_all(key))
     assert [keyword.strip() for keyword in message["Keywords"].split(",")] == project["keywords"]
     assert message.get_all("Project-URL") == [f"{label}, {url}" for label, url in project["urls"].items()]
+    assert message.get_all("Classifier") == project["classifiers"]
     assert not message.get_all("Requires-Dist"), "Runtime dependencies are forbidden."
     body = message.get_payload(decode=True).decode("utf-8").strip()
     assert body == (ROOT / project["readme"]).read_text().strip()
@@ -55,9 +57,10 @@ def wheel_files(path, version, project):
 
 def installed(artifact, work, name, version):
     environment = work / name
-    venv.EnvBuilder(with_pip=False).create(environment)
+    venv.EnvBuilder(with_pip=True).create(environment)
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-    run("uv", "pip", "install", "--python", python, "--no-deps", artifact, cwd=work)
+    run(python, "-m", "pip", "--isolated", "--disable-pip-version-check", "install", "--index-url", "https://pypi.org/simple/", "--no-deps", artifact, cwd=work)
+    run(python, "-m", "pip", "check", cwd=work)
     probe = (
         "import importlib.metadata as m, pathlib, sys, enforce_type; "
         f"assert m.version('enforce-type') == enforce_type.__version__ == {version!r}; "
@@ -73,7 +76,7 @@ def installed(artifact, work, name, version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tag")
-    parser.add_argument("--frontend", choices=("uv", "ev"), default="uv")
+    parser.add_argument("--ev", type=Path, default=Path(sys.executable).with_name("ev.exe" if os.name == "nt" else "ev"))
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--receipt", type=Path, help="Record an artifact receipt bound to a clean source commit.")
     args = parser.parse_args()
@@ -99,10 +102,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="enforce-type-distribution-") as directory:
         work = Path(directory)
         artifacts = work / "artifacts"
-        if args.frontend == "ev":
-            run("ev", "build", "--backend", "declared", "--dist", artifacts, ".")
-        else:
-            run("uv", "build", "--no-sources", "--out-dir", artifacts)
+        run(args.ev, "build", "--backend", "declared", "--dist", artifacts, ".")
         wheel = artifacts / f"enforce_type-{version}-py3-none-any.whl"
         source = artifacts / f"enforce_type-{version}.tar.gz"
         original_wheel = wheel_files(wheel, version, project)
@@ -120,7 +120,7 @@ def main():
             assert tomllib.loads(archive.extractfile(f"{prefix}/pyproject.toml").read().decode()) == tomllib.loads((ROOT / "pyproject.toml").read_text())
             archive.extractall(work / "source", filter="data")
         rebuilt = work / "rebuilt"
-        run("uv", "build", "--wheel", "--no-sources", "--out-dir", rebuilt, work / "source" / prefix)
+        run(args.ev, "build", "--backend", "declared", "--dist", rebuilt, work / "source" / prefix)
         assert wheel_files(rebuilt / wheel.name, version, project) == original_wheel, "Source rebuild differs."
         shutil.copytree(ROOT / "tests", work / "tests", ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "examples", work / "examples", ignore=shutil.ignore_patterns("__pycache__"))
