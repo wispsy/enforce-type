@@ -6,7 +6,7 @@ Python 3.14+, no runtime dependencies, no required model base class.
 ## Quickstart
 
 ```sh
-python -m pip install enforce-type==0.2.0
+python -m pip install enforce-type
 ```
 
 ```python

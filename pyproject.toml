@@ -6,11 +6,15 @@ readme = "README-pypi.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [
-    { name = "ellainng", email = "299958882+ellainng@users.noreply.github.com" }
+    { name = "ellainng", email = "git@ellainng.me" }
 ]
 requires-python = ">=3.14"
 dependencies = []
-keywords = ["validation", "type annotations", "dataclasses", "schema validation", "serialization", "coercion"]
+keywords = ["runtime type checking", "type annotations", "dataclasses", "schema validation", "serialization", "coercion"]
+classifiers = [
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
 
 [project.urls]
 Source = "https://github.com/wispsy/enforce-type"
@@ -26,4 +30,4 @@ build-backend = "evok_build.backend"
 members = []
 
 [dependency-groups]
-native = ["peaches==0.6.0"]
+native = ["peaches==0.7.0"]

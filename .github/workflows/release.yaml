@@ -34,21 +34,17 @@ jobs:
           fetch-depth: 0
       - name: Require a tag on main
         run: git merge-base --is-ancestor HEAD origin/main
-      - uses: astral-sh/setup-uv@c97f06e356bcca1b426f396ef93ec35ce149ce7b
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          version: '0.12.19'
           python-version: '3.14'
-      - run: uv sync --locked
-      - name: Build and verify exact artifacts
+      - name: Build and verify exact artifacts with Evok
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: uv run --frozen python scripts/check_distribution.py --tag "$RELEASE_TAG" --output-dir dist --receipt .pilot-reports/distribution-receipt.json
+        run: python scripts/verify.py --mode distribution --tag "$RELEASE_TAG"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-distributions
-          path: |
-            dist/*
-            .pilot-reports/distribution-receipt.json
+          path: .pilot-reports/
           include-hidden-files: true
           if-no-files-found: error
 
@@ -79,7 +75,7 @@ jobs:
           from pathlib import Path
 
           root = Path("release-download")
-          receipt = json.loads((root / ".pilot-reports/distribution-receipt.json").read_text())
+          receipt = json.loads((root / "distribution-receipt.json").read_text())
           files = sorted((root / "dist").iterdir())
           if receipt["commit"] != os.environ["EXPECTED_SHA"] or {
               p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files

@@ -2,24 +2,22 @@
 
 ## Local qualification
 
-Run with Python 3.14, Evok 0.7.0 and uv 0.12.19 on PATH:
+Run the same entry point both forges use from a clean checkout with CPython 3.14:
 
 ```sh
-ev install --group native
-ev env verify
-ev exec python -W error::ResourceWarning -m unittest discover -s tests -v
-python scripts/check_distribution.py --frontend ev --output-dir .pilot-reports/qualified --receipt .pilot-reports/distribution-receipt.json
+python scripts/verify.py
 ```
 
-The receipt requires a clean worktree and binds the qualified wheel and sdist
-to the exact checked-out commit. If a merge creates a different commit, test
-and record that commit separately. Reuse the same reviewed commit graph on the
-mirrors instead of merging separately on each forge.
+This uses the supplied interpreter to bootstrap hash-pinned Evok and Evok Build.
+Evok installs the platform's locked Peaches environment, checks its integrity,
+and builds the wheel and sdist. Peaches runs syntax, lint, and tests with line
+coverage. The distribution check validates metadata, compares a source rebuild,
+and tests both artifacts in independent Python venvs.
 
-On compatible Linux x86_64, run `bash scripts/check_native.sh "$(command -v ev)" .pilot-reports/native`
-to exercise the checked-in wheel lock, syntax, lint, coverage, and both
-distribution installs. The independent distribution checker verifies
-metadata, rebuilds the sdist, and tests both artifacts in clean environments.
+The receipt binds the tested commit and artifact digests. A merge commit must
+have its own result. Compare the same SHA across mirrors instead of merging
+separately on each forge. Independent tools such as uv, pytest, and Ruff are
+local/on-prem comparators, not alternate CI backends or project dependencies.
 
 The repository README uses relative internal links. PyPI uses
 [`README-pypi.md`](../README-pypi.md), with absolute links to the public
@@ -28,15 +26,14 @@ uses it.
 
 ## Hosted verification is manual
 
-- **GitHub:** use **Run workflow** on the intended ref for Checks or Native
-  toolchain. Read the actual tested commit in the job. The release workflow
+- **GitHub:** use **Run workflow** on the intended ref for CI 🍑. Read the actual tested commit in the job. The release workflow
   can also invoke Checks as part of an explicitly dispatched run. Pushes, pull
   requests, and tags do not start these workflows on refs with this policy.
 - **GitLab:** choose **Build → Pipelines → New pipeline** on the intended
-  branch and play the blocking `verify` job. Push, MR, tag, API, and schedule
+  branch and play the blocking `CI 🍑` job. Push, MR, tag, API, and schedule
   events do not create this pipeline. It exercises the Linux native lock and
-  independent unittest/distribution checks; the original macOS and Windows
-  reference checks remain available on GitHub.
+  independent unittest/distribution checks; the macOS and Windows
+  verification jobs are available on GitHub.
 
 The committed workflows do not change branch protections, merge checks,
 runners or publisher settings. Before applying the policy, confirm that

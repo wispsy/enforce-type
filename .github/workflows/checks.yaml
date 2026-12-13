@@ -1,4 +1,4 @@
-name: Checks
+name: CI 🍑
 
 on:
   workflow_dispatch:
@@ -9,13 +9,13 @@ permissions:
 
 concurrency:
   group: checks-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   tests:
-    name: Tests (${{ matrix.os }}, Python 3.14)
+    name: Peaches (${{ matrix.os }}, Python 3.14)
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -24,24 +24,27 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@c97f06e356bcca1b426f396ef93ec35ce149ce7b
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          version: '0.12.19'
           python-version: '3.14'
-      - run: uv sync --locked
-      - run: uv run --frozen python -W error::ResourceWarning -m unittest discover -s tests -v
-
+      - name: Verify with Evok and Peaches
+        run: python scripts/verify.py --mode tests
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: verification-${{ matrix.os }}
+          path: .pilot-reports/
+          include-hidden-files: true
   distribution:
-    name: Build and installed distributions
+    if: github.ref_type != 'tag'
+    name: Verify wheel and sdist
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@c97f06e356bcca1b426f396ef93ec35ce149ce7b
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          version: '0.12.19'
           python-version: '3.14'
-      - run: uv sync --locked
-      - run: uv run --frozen python scripts/check_distribution.py
+      - run: python scripts/verify.py --mode distribution
