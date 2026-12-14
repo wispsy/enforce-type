@@ -1,6 +1,16 @@
-# <img src="docs/assets/enforce-type-avatar.png" width="40" alt="" /> enforce-type
-
-[![CI 🍑: manual](https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey)](docs/native-toolchain.md) [![PyPI version](https://img.shields.io/pypi/v/enforce-type)](https://pypi.org/project/enforce-type/) [![Python 3.14+](https://img.shields.io/badge/Python-3.14%2B-blue)](#quickstart)
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/enforce-type-avatar.png" width="75" alt="enforce-type mark" />
+    </td>
+    <td valign="middle">
+      <h1>enforce-type</h1>
+      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/enforce-type/"><img src="https://img.shields.io/pypi/v/enforce-type" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+    </td>
+  </tr>
+</table>
 
 Independent pure-Python compiled validation for ordinary type annotations.
 Python 3.14+, no runtime dependencies, no required model base class.
@@ -11,7 +21,7 @@ Python 3.14+, no runtime dependencies, no required model base class.
 python -m pip install enforce-type
 ```
 
-Or in an existing [Evok](https://github.com/wispsy/evok) project using Python 3.14+ with a compatible `requires-python`:
+Or in an existing [evok](https://github.com/wispsy/evok) project using Python 3.14+ with a compatible `requires-python`:
 
 ```sh
 ev add enforce-type
