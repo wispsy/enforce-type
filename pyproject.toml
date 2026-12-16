@@ -23,7 +23,7 @@ Documentation = "https://github.com/wispsy/enforce-type/blob/main/README.md"
 Changelog = "https://github.com/wispsy/enforce-type/blob/main/CHANGELOG.md"
 
 [build-system]
-requires = ["evok-build==0.1.1"]
+requires = ["evok-build==0.2.0"]
 build-backend = "evok_build.backend"
 
 [tool.evok.workspace]
