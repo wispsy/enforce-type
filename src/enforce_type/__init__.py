@@ -1,6 +1,6 @@
 """Independent pure-Python compiled type validation."""
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 from ._compiler import compile_type
 from ._nodes import FieldInfo, Limits

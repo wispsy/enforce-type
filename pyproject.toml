@@ -1,8 +1,8 @@
 [project]
 name = "enforce-type"
-version = "0.2.0"
+version = "0.2.1"
 description = "Independent pure-Python compiled validation for ordinary type annotations."
-readme = "README-pypi.md"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.md"]
 authors = [

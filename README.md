@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/enforce-type-avatar.png" width="75" alt="enforce-type mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/enforce-type/main/docs/assets/enforce-type-avatar.png" width="75" alt="enforce-type mark" />
     </td>
     <td valign="middle">
       <h1>enforce-type</h1>
-      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
-      <a href="https://pypi.org/project/enforce-type/"><img src="https://img.shields.io/pypi/v/enforce-type" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+      <a href="https://github.com/wispsy/enforce-type/actions/workflows/checks.yaml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/enforce-type/"><img src="https://img.shields.io/pypi/v/enforce-type" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -21,7 +21,7 @@ Python 3.14+, no runtime dependencies, no required model base class.
 python -m pip install enforce-type
 ```
 
-Or in an existing [evok](https://github.com/wispsy/evok) project using Python 3.14+ with a compatible `requires-python`:
+Or in an existing [Evok](https://github.com/wispsy/evok) project using Python 3.14+ with a compatible `requires-python`:
 
 ```sh
 ev add enforce-type
@@ -286,8 +286,8 @@ python scripts/verify.py
 
 The verification entry point uses Evok to install the pinned tools, Peaches to
 lint and test, and Evok Build to build the distributions. CI is manual.
-See [verification evidence](docs/native-toolchain.md) and
-[qualification and release](docs/releasing.md).
+See [verification evidence](https://github.com/wispsy/enforce-type/blob/main/docs/native-toolchain.md) and
+[qualification and release](https://github.com/wispsy/enforce-type/blob/main/docs/releasing.md).
 
 The [public GitHub issue tracker](https://github.com/wispsy/enforce-type/issues)
 and [GitLab project work items](https://gitlab.com/wispsy/enforce-type/-/work_items)
@@ -295,6 +295,6 @@ and [GitLab project work items](https://gitlab.com/wispsy/enforce-type/-/work_it
 They track broader typing,
 async rules/batches, function enforcement and JSON Schema.
 The package remains independent of expose-api and its validation infrastructure.
-The selected [optional expose-api adapter contract](docs/expose-api.md) keeps
+The selected [optional expose-api adapter contract](https://github.com/wispsy/enforce-type/blob/main/docs/expose-api.md) keeps
 resource policy in expose-api and reuses the published synchronous value APIs.
 Distributed under the MIT license. The license text is included in both distributions.
