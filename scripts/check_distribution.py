@@ -37,8 +37,12 @@ def metadata(raw, project):
     assert not message.get_all("Requires-Dist"), "Runtime dependencies are forbidden."
     body = message.get_payload(decode=True).decode("utf-8").strip()
     assert body == (ROOT / project["readme"]).read_text().strip()
-    assert all(link.startswith("https://github.com/wispsy/enforce-type")
-               for link in re.findall(r"\]\(([^)]+)\)", body))
+    public_prefixes = (
+        "https://github.com/wispsy/enforce-type",
+        "https://github.com/wispsy/evok",
+        "https://gitlab.com/wispsy/enforce-type/",
+    )
+    assert all(link.startswith(public_prefixes) for link in re.findall(r"\]\(([^)]+)\)", body))
 
 
 def wheel_files(path, version, project):
